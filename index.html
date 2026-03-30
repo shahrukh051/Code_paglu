@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code Paglu — Learn Programming the Fun Way</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="courses.css">
+</head>
+
+<body>
+
+  <!-- ══════════ MAIN WEBSITE ══════════ -->
+  <div id="website">
+    <header id="top-nav">
+      <div id="nav-logo" onclick="gotoHome()"><span class="logo-dot"></span>Code Paglu</div>
+      <nav id="nav-links">
+        <a href="#" onclick="gotoHome()">Home</a>
+        <a href="#" onclick="showPage('compiler')">Compiler</a>
+        <a href="#" onclick="showPage('badges')">Badges</a>
+        <a href="#" id="btn-all-courses" onclick="openCoursesPanel(); return false;">
+          📚 <span>All Courses</span>
+        </a>
+        <div id="nav-user-area">
+          <!-- Hidden stubs so existing JS callers don't throw -->
+          <button id="btn-login-nav" class="hidden"></button>
+          <button id="btn-signup-nav" class="hidden"></button>
+          <!-- Always-visible profile chip -->
+          <div id="user-chip" class="user-chip" onclick="toggleUserMenu()">
+            <div id="user-avatar">🧑‍💻</div>
+            <span id="user-name-nav">Guest</span>
+            <span class="chip-caret">▾</span>
+          </div>
+          <div id="user-menu" class="hidden">
+            <div onclick="showPage('profile')">My Profile</div>
+            <div onclick="showPage('badges')">My Badges</div>
+            <div class="menu-sep"></div>
+            <div onclick="doLogout()">Reset Progress</div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <div id="layout">
+      <aside id="sidebar">
+        <div class="sidebar-course-switcher" id="course-switcher"></div>
+        <div class="sidebar-label" id="sidebar-topic-label">Topics</div>
+        <div id="nav-topics"></div>
+      </aside>
+
+      <main id="main-area">
+
+        <!-- HOME -->
+        <div id="page-home" class="page active">
+          <div id="home-hero">
+            <span class="hero-tag">9 Courses · 1000+ Questions · Live Compiler · Ferrari Quiz 🏎️</span>
+            <h1>Learn to Code,<br>the Paglu way.</h1>
+            <p>Master Python, C, C++, JavaScript, Go, Node.js, Three.js, DSA &amp; Git — with real lessons, live code
+              examples, and a Ferrari racing quiz after every topic. Wrong answer? The police chase you. 🚨</p>
+            <button class="btn-main" onclick="loadTopic(0)">Start Learning →</button>
+          </div>
+          <div id="home-courses-grid"></div>
+          <div id="home-grid"></div>
+        </div>
+
+        <!-- LEARN -->
+        <div id="page-learn" class="page">
+          <div id="breadcrumb">
+            <span onclick="gotoHome()">Home</span>
+            <span class="bc-sep">/</span>
+            <span id="breadcrumb-course">Course</span>
+            <span class="bc-sep">/</span>
+            <span id="breadcrumb-title">Topic</span>
+          </div>
+          <h1 id="topic-title"></h1>
+          <div id="topic-meta-bar">
+            <span id="topic-meta"></span>
+            <span id="done-badge" class="hidden">✓ Completed</span>
+          </div>
+          <div id="topic-content"></div>
+          <div id="topic-footer">
+            <button class="btn-main" onclick="startQuizGame()">🏎️ Play the Quiz Game</button>
+            <button class="btn-outline" id="btn-next-topic" onclick="nextTopic()">Next Topic →</button>
+          </div>
+        </div>
+
+        <!-- COMPILER -->
+        <div id="page-compiler" class="page">
+          <h1 class="page-title">Multi-Language Compiler</h1>
+          <p class="page-sub">Write and run code right in your browser — C, C++, Python, JavaScript, Go.</p>
+          <div id="compiler-wrap">
+            <div id="editor-side">
+              <div class="pane-header">
+                <select id="lang-select" onchange="switchLanguage(this.value)">
+                  <option value="c">C</option>
+                  <option value="cpp">C++</option>
+                  <option value="python">Python</option>
+                  <option value="javascript">JavaScript</option>
+                  <option value="go">Go</option>
+                </select>
+                <span class="file-tab" id="file-tab-label">main.c</span>
+                <select id="template-select" onchange="loadTemplate(this.value)">
+                  <option value="">Load template...</option>
+                </select>
+              </div>
+              <div id="editor-row">
+                <div id="line-numbers"></div>
+                <textarea id="code-editor" spellcheck="false" onkeydown="handleTab(event)"
+                  oninput="updateLineNumbers()"></textarea>
+              </div>
+            </div>
+            <div id="output-side">
+              <div class="pane-header">
+                <span class="file-tab">Output</span>
+                <div style="display:flex;gap:8px;align-items:center">
+                  <span id="run-hint" style="font-size:11px;color:#999">Ctrl+Enter to run</span>
+                  <button class="btn-run" onclick="runCode()">▶ Run</button>
+                  <button class="btn-clear-sm" onclick="clearOutput()">Clear</button>
+                </div>
+              </div>
+              <pre id="output-display">// Click ▶ Run or press Ctrl+Enter...</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- BADGES -->
+        <div id="page-badges" class="page">
+          <h1 class="page-title">🏅 Achievement Badges</h1>
+          <p class="page-sub">Complete courses and quizzes to unlock badges. Show off your skills!</p>
+          <div id="badges-grid"></div>
+        </div>
+
+        <!-- PROFILE -->
+        <div id="page-profile" class="page">
+          <h1 class="page-title">My Profile</h1>
+          <div id="profile-card"></div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ══════════ QUIZ GAME OVERLAY ══════════ -->
+  <div id="quiz-game" class="hidden">
+    <canvas id="race-canvas"></canvas>
+    <div id="game-hud">
+      <button id="btn-quit" onclick="quitQuiz()">✕ Exit</button>
+      <div id="hud-mid">
+        <div id="hud-topic-lbl"></div>
+        <div id="hud-qcount">Q <span id="g-qnum">1</span> / <span id="g-qtotal">10</span></div>
+      </div>
+      <div id="hud-score-box">
+        <div class="hud-lbl">SCORE</div>
+        <div id="hud-score-val">0</div>
+      </div>
+    </div>
+    <div id="speed-strip">
+      <div id="speed-fill"></div>
+    </div>
+    <div id="police-alert" class="hidden">
+      <div id="police-cars">🚔💨</div>
+      <div id="police-msg">WRONG ANSWER! POLICE ON YOUR TAIL!</div>
+    </div>
+    <div id="question-card">
+      <div id="q-text"></div>
+      <div id="options-grid"></div>
+      <div id="q-feedback" class="hidden"></div>
+      <div id="q-code-hint" class="hidden">
+        <div class="hint-label">💡 Code hint</div>
+        <pre id="q-code-pre"></pre>
+      </div>
+      <button id="btn-next-q" class="btn-game-next hidden" onclick="nextQuestion()">Next Question →</button>
+    </div>
+    <div id="game-result" class="hidden">
+      <div id="result-box">
+        <div id="result-icon">🏆</div>
+        <h2 id="result-heading">Quiz Complete!</h2>
+        <div id="result-score-big"></div>
+        <p id="result-msg-text"></p>
+        <div id="result-badge-earned" class="hidden"></div>
+        <div id="result-actions">
+          <button class="btn-main" onclick="retryQuiz()">Try Again</button>
+          <button class="btn-outline white-outline" onclick="quitQuiz()">Back to Topic</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="scene.js"></script>
+  <!-- Course data files — one per course -->
+  <script src="python_data.js"></script>
+  <script src="c_data.js"></script>
+  <script src="cpp_data.js"></script>
+  <script src="js_data.js"></script>
+  <script src="go_data.js"></script>
+  <script src="nodejs_data.js"></script>
+  <script src="threejs_data.js"></script>
+  <script src="dsa_data.js"></script>
+  <script src="git_data.js"></script>
+  <!-- Core app -->
+  <script src="courses.js"></script>
+  <script src="auth.js"></script>
+  <script src="badges.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
